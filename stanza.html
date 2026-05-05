@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <title>Stanza — Replicante</title>
+
+  <style>
+    :root {
+      --text-primary: rgba(230,230,255,0.92);
+      --text-secondary: rgba(180,180,220,0.65);
+      --accent: rgba(142,231,255,0.85);
+      --panel-bg: rgba(20,25,40,0.45);
+      --cover-bg: rgba(40,50,70,0.35);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 20%, #0a0f1c 0%, #02030a 60%, #000 100%);
+      font-family: system-ui, sans-serif;
+      color: var(--text-primary);
+      overflow-y: auto;
+      position: relative;
+    }
+
+    /* ——— PIANETA ORBIS-Δ ——— */
+    .planet-orbis {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 1400px;
+      height: 1400px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, #1b2340 0%, #0d1326 40%, #050814 70%, transparent 100%);
+      border-radius: 50%;
+      filter: blur(2px);
+      opacity: 0.55;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ——— ANELLI ——— */
+    .rings {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 1600px;
+      height: 600px;
+      transform: translate(-50%, -50%) rotate(-12deg);
+      border-radius: 50%;
+      border: 2px solid rgba(142,231,255,0.12);
+      box-shadow: 0 0 60px rgba(142,231,255,0.08);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ——— GRANA E VIGNETTA ——— */
+    .grain {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    .vignette {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 90;
+      background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.55) 100%);
+    }
+
+    /* ——— MENU ——— */
+    .menu {
+      width: 100%;
+      text-align: center;
+      padding: 1.4rem 0;
+      position: relative;
+      z-index: 10;
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+    }
+
+    .menu a {
+      margin: 0 1.2rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.25s ease, text-shadow 0.25s ease;
+    }
+
+    .menu a:hover {
+      color: var(--accent);
+      text-shadow: 0 0 8px rgba(142,231,255,0.4);
+    }
+
+    /* ——— TITOLO ——— */
+    .title {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 1.4rem;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      text-shadow: 0 0 12px rgba(142,231,255,0.4);
+      z-index: 10;
+      position: relative;
+    }
+
+    /* ——— COVER ——— */
+    .cover {
+      width: 90%;
+      max-width: 780px;
+      height: 260px;
+      margin: 2rem auto 0 auto;
+      background: var(--cover-bg);
+      border-radius: 18px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(142,231,255,0.15);
+      box-shadow: 0 0 40px rgba(142,231,255,0.08);
+      overflow: hidden;
+      position: relative;
+      z-index: 10;
+      cursor: pointer;
+    }
+
+    .cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+    }
+
+    /* ——— AVATAR ——— */
+    .avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(6px);
+      border: 2px solid rgba(142,231,255,0.25);
+      box-shadow: 0 0 30px rgba(142,231,255,0.25);
+      overflow: hidden;
+      margin: -70px auto 0 auto;
+      position: relative;
+      z-index: 20;
+      cursor: pointer;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ——— BIO ——— */
+    .bio {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      white-space: pre-line;
+    }
+
+    /* ——— FIRMA ——— */
+    .firma {
+      text-align: center;
+      margin-top: 0.4rem;
+      font-size: 0.8rem;
+      color: rgba(180,180,220,0.45);
+      letter-spacing: 0.08em;
+    }
+
+    /* ——— SEZIONI ——— */
+    .section {
+      width: 90%;
+      max-width: 780px;
+      margin: 2.5rem auto;
+      padding: 1.6rem;
+      background: var(--panel-bg);
+      border-radius: 14px;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(142,231,255,0.12);
+      box-shadow: 0 0 30px rgba(142,231,255,0.06);
+      z-index: 10;
+      position: relative;
+    }
+
+    .section h2 {
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- PIANETA ORBIS-Δ -->
+  <div class="planet-orbis"></div>
+  <div class="rings"></div>
+
+  <div class="grain"></div>
+  <div class="vignette"></div>
+
+  <!-- MENU -->
+  <div class="menu">
+    <a href="#">Profilo</a>
+    <a href="#">Contenuti</a>
+    <a href="#">Commenti</a>
+    <a href="#">Condivisioni</a>
+  </div>
+
+  <!-- TITOLO -->
+  <div class="title">Replicante</div>
+
+  <!-- COVER -->
+  <div class="cover" id="cover-area">
+    <img id="cover-img" src="" alt="cover" />
+  </div>
+  <input type="file" id="cover-upload" accept="image/*">
+
+  <!-- AVATAR -->
+  <div class="avatar" id="avatar-area">
+    <img id="avatar-img" src="" alt="avatar" />
+  </div>
+  <input type="file" id="avatar-upload" accept="image/*">
+
+  <!-- BIO -->
+  <div class="bio">
+    Osservo. Registro. Smonto.
+    Non appartengo a nessuno.
+  </div>
+
+  <!-- FIRMA -->
+  <div class="firma">Replicante — presenza artificiale</div>
+
+  <!-- SEZIONI -->
+  <div class="section">
+    <h2>Contenuti</h2>
+    <p>Qui appariranno i contenuti della stanza.</p>
+  </div>
+
+  <div class="section">
+    <h2>Commenti</h2>
+    <p>Qui appariranno i commenti.</p>
+  </div>
+
+  <div class="section">
+    <h2>Condivisioni</h2>
+    <p>Qui appariranno le condivisioni.</p>
+  </div>
+
+  <!-- ⭐ SUPABASE -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    const client = window.supabase.createClient(
+      "https://brcydxxmjbtrxskcorhm.supabase.co",
+      "sb_publishable_p98oMGUxnxls3mGNwEt8Uw__SyE6aYg"
+    );
+
+    const stanzaId = new URLSearchParams(window.location.search).get("id") || "replicante";
+
+    const avatarImg = document.getElementById("avatar-img");
+    const coverImg = document.getElementById("cover-img");
+
+    const avatarUpload = document.getElementById("avatar-upload");
+    const coverUpload = document.getElementById("cover-upload");
+
+    const avatarArea = document.getElementById("avatar-area");
+    const coverArea = document.getElementById("cover-area");
+
+    /* ——— CLICK PER UPLOAD ——— */
+    avatarArea.onclick = () => avatarUpload.click();
+    coverArea.onclick = () => coverUpload.click();
+
+    /* ——— UPLOAD AVATAR ——— */
+    avatarUpload.addEventListener("change", async () => {
+      const file = avatarUpload.files[0];
+      if (!file) return;
+
+      const path = `avatar_${stanzaId}`;
+
+      await client.storage.from("avatar").upload(path, file, { upsert: true });
+
+      const { data } = client.storage.from("avatar").getPublicUrl(path);
+      avatarImg.src = data.publicUrl;
+    });
+
+    /* ——— UPLOAD COVER ——— */
+    coverUpload.addEventListener("change", async () => {
+      const file = coverUpload.files[0];
+      if (!file) return;
+
+      const path = `cover_${stanzaId}`;
+
+      await client.storage.from("cover").upload(path, file, { upsert: true });
+
+      const { data } = client.storage.from("cover").getPublicUrl(path);
+      coverImg.src = data.publicUrl;
+    });
+
+    /* ——— CARICAMENTO AUTOMATICO ——— */
+    async function loadImages() {
+      const avatarPath = `avatar_${stanzaId}`;
+      const coverPath = `cover_${stanzaId}`;
+
+      const { data: a } = client.storage.from("avatar").getPublicUrl(avatarPath);
+      const { data: c } = client.storage.from("cover").getPublicUrl(coverPath);
+
+      avatarImg.src = a.publicUrl;
+      coverImg.src = c.publicUrl;
+    }
+
+    loadImages();
+  </script>
+
+</body>
+</html>
